@@ -1,6 +1,6 @@
 // ============================================================
 // L02 · Lab ส่วนที่ 2 — Future และ async / await (L02/week02_async.dart)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ภัทรพล ธีระอรรถ  รหัสนักศึกษา: 2413111119
 // ============================================================
 //
 // รันใน terminal ของ VS Code (โฟลเดอร์นอกสุดของ repo):
@@ -36,8 +36,10 @@ void main() async {
 // ------------------------------------------------------------
 Future<List<String>> fetchProductNames() async {
   // TODO ข้อ 4
-  return [];
+  await Future.delayed(const Duration(seconds: 2));
+  return ['เมาส์ไร้สาย', 'แล็ปท็อป', 'คีย์บอร์ด'];
 }
+
 
 // ------------------------------------------------------------
 // ข้อ 5 — จัดการกรณีโหลดไม่สำเร็จด้วย try / catch  (เหมือน safeFetch() ในสไลด์)
@@ -57,5 +59,13 @@ Future<List<String>> fetchProductNames() async {
 // ------------------------------------------------------------
 Future<String> safeFetch({required bool shouldFail}) async {
   // TODO ข้อ 5
-  return '';
+  try {
+    if(shouldFail) {
+      throw Exception('เครือข่ายขัดข่อง');
+    }
+      final items = await fetchProductNames();
+      return 'โหลดสำเร็จ: ${items.length} รายการ';
+  }catch(e){
+    return 'โหลดไม่สำเร็จ $e';
+  }
 }
